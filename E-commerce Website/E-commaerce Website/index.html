@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">E-Shop</h1>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#cart" onclick="showCart()">Cart (<span id="cart-count">0</span>)</a></li>
+                <li><a href="#orders" onclick="showOrderList()">Orders</a></li>
+                <li id="auth-links">
+                    <a href="#" onclick="showLogin()">Login</a>
+                    <a href="#" onclick="showSignup()">Sign Up</a>
+                </li>
+                <li id="user-info" style="display: none;">
+                    <span id="user-name"></span>
+                    <a href="#" onclick="logout()">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="carousel">
+            <div class="slide active">
+                <img src="ChatGPT Image Jan 30, 2026, 11_58_46 AM.png" alt="Poster 1">
+            </div>
+            <div class="slide">
+                <img src="ChatGPT Image Jan 30, 2026, 12_05_33 PM.png" alt="Poster 2">
+            </div>
+            <div class="slide">
+                <img src="ChatGPT Image Jan 30, 2026, 12_10_37 PM.png" alt="Poster 3">
+            </div>
+            <button class="prev" onclick="prevSlide()">&#10094;</button>
+            <button class="next" onclick="nextSlide()">&#10095;</button>
+        </div>
+    </section>
+
+    <section id="products" class="products">
+        <h2>Our Products</h2>
+        <button onclick="showAddProduct()" class="add-product-btn">Add Product</button>
+        <div class="product-grid" id="product-grid">
+            <!-- Products will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('login-modal')">&times;</span>
+            <h2>Login</h2>
+            <form id="login-form">
+                <input type="email" id="login-email" placeholder="Email" required>
+                <input type="password" id="login-password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signup-modal')">&times;</span>
+            <h2>Sign Up</h2>
+            <form id="signup-form">
+                <input type="text" id="signup-name" placeholder="Full Name" required>
+                <input type="email" id="signup-email" placeholder="Email" required>
+                <input type="password" id="signup-password" placeholder="Password" required>
+                <button type="submit">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="add-product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('add-product-modal')">&times;</span>
+            <h2>Add Product</h2>
+            <form id="add-product-form">
+                <input type="text" id="product-name" placeholder="Product Name" required>
+                <input type="number" id="product-price" placeholder="Price" required>
+                <input type="text" id="product-image" placeholder="Image URL" required>
+                <textarea id="product-description" placeholder="Description"></textarea>
+                <button type="submit">Add Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cart/Order Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content cart-modal-content">
+            <span class="close" onclick="closeModal('cart-modal')">&times;</span>
+            <h2>Your Shopping Cart</h2>
+            <div id="cart-items">
+                <!-- Cart items will be loaded here -->
+            </div>
+            <div id="cart-summary" class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax (8%):</span>
+                    <span id="tax">$0.00</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Total:</span>
+                    <span id="total">$0.00</span>
+                </div>
+            </div>
+            <div id="order-form" class="order-form">
+                <h3>Delivery Information</h3>
+                <input type="text" id="customer-name" placeholder="Full Name" required>
+                <input type="email" id="customer-email" placeholder="Email" required>
+                <input type="tel" id="customer-phone" placeholder="Phone Number" required>
+                <textarea id="customer-address" placeholder="Delivery Address" required></textarea>
+                <select id="payment-method">
+                    <option value="cod">Cash on Delivery</option>
+                    <option value="card">Credit/Debit Card</option>
+                    <option value="upi">UPI</option>
+                </select>
+            </div>
+            <button id="checkout-btn" onclick="placeOrder()" class="checkout-btn">Place Order</button>
+        </div>
+    </div>
+
+    <!-- Order List Modal -->
+    <div id="order-list-modal" class="modal">
+        <div class="modal-content order-list-modal-content">
+            <span class="close" onclick="closeModal('order-list-modal')">&times;</span>
+            <h2>Your Order History</h2>
+            <div id="order-list">
+                <!-- Orders will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+<footer style="background: #333; color: white; text-align: center; padding: 2rem; margin-top: 3rem;">
+    <p>&copy; 2026 E-Shop Portfolio. Built with ❤️ using HTML, CSS & JavaScript</p>
+</footer>
